@@ -191,12 +191,12 @@
 	cooling-maps {
 		map_fan_low {
 			trip = <&package_fan0>;
-			cooling-device = <&fan THERMAL_NO_LIMIT 1>;
+			cooling-device = <&pwm_fan THERMAL_NO_LIMIT 1>;
 		};
 
 		map_fan_high {
 			trip = <&package_fan1>;
-			cooling-device = <&fan 2 THERMAL_NO_LIMIT>;
+			cooling-device = <&pwm_fan 2 THERMAL_NO_LIMIT>;
 		};
 	};
 };
@@ -897,12 +897,9 @@
 	no-sd;
 	supports-emmc;
 	non-removable;
-	max-frequency = <200000000>;
 	pinctrl-0 = <&emmc_clk &emmc_cmd &emmc_bus8 &emmc_data_strobe &emmc_rstnout>;
 	pinctrl-names = "default";
 	mmc-hs200-1_8v;
-	mmc-hs400-1_8v;
-	mmc-hs400-enhanced-strobe;
 	status = "okay";
 };
 
