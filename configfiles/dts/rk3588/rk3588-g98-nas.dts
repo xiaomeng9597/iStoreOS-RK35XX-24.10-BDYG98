@@ -166,7 +166,7 @@
 	pwm_fan: pwm-fan {
 		compatible = "pwm-fan";
 		#cooling-cells = <2>;
-		cooling-levels = <0 80 150 200 255>;
+		cooling-levels = <0 90 150 200 255>;
 		pwms = <&pwm9 0 50000 0>;
 	};
 };
