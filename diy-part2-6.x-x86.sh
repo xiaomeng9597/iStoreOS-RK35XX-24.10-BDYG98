@@ -7,6 +7,7 @@
 # Blog: https://p3terx.com
 #===============================================
 
+# 添加预装软件包
 echo "CONFIG_PACKAGE_default-settings=y" >> .config
 
 
