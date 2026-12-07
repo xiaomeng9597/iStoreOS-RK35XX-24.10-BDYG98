@@ -176,14 +176,14 @@
 
 	trips {
 		package_fan0: package-fan0 {
-			temperature = <55000>;
-			hysteresis = <2000>;
+			temperature = <45000>;
+			hysteresis = <3000>;
 			type = "active";
 		};
 
 		package_fan1: package-fan1 {
-			temperature = <65000>;
-			hysteresis = <2000>;
+			temperature = <60000>;
+			hysteresis = <3000>;
 			type = "active";
 		};
 	};
@@ -191,12 +191,12 @@
 	cooling-maps {
 		map_fan_low {
 			trip = <&package_fan0>;
-			cooling-device = <&pwm_fan THERMAL_NO_LIMIT 1>;
+			cooling-device = <&pwm_fan THERMAL_NO_LIMIT 3>;
 		};
 
 		map_fan_high {
 			trip = <&package_fan1>;
-			cooling-device = <&pwm_fan 2 THERMAL_NO_LIMIT>;
+			cooling-device = <&pwm_fan 4 THERMAL_NO_LIMIT>;
 		};
 	};
 };
