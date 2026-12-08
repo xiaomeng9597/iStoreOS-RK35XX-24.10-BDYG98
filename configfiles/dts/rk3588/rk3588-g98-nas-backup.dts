@@ -189,12 +189,12 @@
 	};
 
 	cooling-maps {
-		map_fan_low {
+		package_map_fan_low {
 			trip = <&package_fan0>;
 			cooling-device = <&pwm_fan THERMAL_NO_LIMIT 3>;
 		};
 
-		map_fan_high {
+		package_map_fan_high {
 			trip = <&package_fan1>;
 			cooling-device = <&pwm_fan 4 THERMAL_NO_LIMIT>;
 		};
@@ -1202,5 +1202,6 @@
 &pwm9 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pwm9m1_pins>;
+	#pwm-cells = <3>;
 	status = "okay";
 };
