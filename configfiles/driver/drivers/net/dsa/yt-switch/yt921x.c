@@ -5015,7 +5015,7 @@ static int yt921x_mdio_probe(struct mdio_device *mdiodev)
 	struct yt921x_reg_mdio *mdio;
 	struct yt921x_priv *priv;
 	struct dsa_switch *ds;
-	u32 val;
+	u32 get_switchid;
 
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
@@ -5034,10 +5034,10 @@ static int yt921x_mdio_probe(struct mdio_device *mdiodev)
 	 * ID 1). Not part of the upstream binding yet; defaults to 0, which
 	 * matches upstream behavior when the property is absent.
 	 */
-	if (!of_property_read_u32(dev->of_node, "motorcomm,switch-id", &val)) {
-		if (val >= YT921X_SWITCHID_NUM)
+	if (!of_property_read_u32(dev->of_node, "motorcomm,switch-id", &get_switchid)) {
+		if (get_switchid >= YT921X_SWITCHID_NUM)
 			return -EINVAL;
-		mdio->switchid = val;
+		mdio->switchid = get_switchid;
 	}
 
 	mutex_init(&priv->reg_lock);
