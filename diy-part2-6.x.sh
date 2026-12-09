@@ -47,6 +47,7 @@ echo -e "\\ndefine Device/bdy_g98-nas
 \$(call Device/Legacy/rk3588,\$(1))
   DEVICE_VENDOR := BDY
   DEVICE_MODEL := G98 NAS
+  SUPPORTED_DEVICES += bdy,g98-nas
   DEVICE_PACKAGES += kmod-r8169 kmod-nvme kmod-ata-ahci-dwc kmod-hwmon-pwmfan kmod-thermal
 endef
 TARGET_DEVICES += bdy_g98-nas" >> target/linux/rockchip/image/legacy.mk
